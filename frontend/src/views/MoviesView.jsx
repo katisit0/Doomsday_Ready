@@ -149,9 +149,9 @@ export default function MoviesView() {
                   {movie.type === 'series' && <span className="badge"><Tv size={12} /> Show</span>}
                   {movie.essential && <span className="badge essential"><Star size={12} /> Essential</span>}
                 </td>
-                <td>{movie.release_year}</td>
-                <td>{formatMinutes(movie.runtime)}</td>
-                <td>
+                <td className="nowrap">{movie.release_year}</td>
+                <td className="nowrap">{formatMinutes(movie.runtime)}</td>
+                <td className="prereqs">
                   {editingId === movie.id ? (
                     <div>
                       <PrerequisitePicker movies={movies} selected={editSelection}

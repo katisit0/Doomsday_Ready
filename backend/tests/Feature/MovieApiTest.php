@@ -141,7 +141,7 @@ class MovieApiTest extends TestCase
             ->assertJsonPath('watched', true);
     }
 
-    public function test_default_seed_is_the_pdf_sample_data(): void
+    public function test_default_seed_gives_the_expected_orders(): void
     {
         $this->seed();
         $id = fn ($title) => $this->getJson('/api/movies')->collect()->firstWhere('title', $title)['id'];

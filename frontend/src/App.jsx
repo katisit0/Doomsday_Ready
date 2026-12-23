@@ -31,7 +31,8 @@ export default function App() {
             {VIEWS.map((v) => {
               const Icon = v.Icon
               return (
-                <button key={v.id} className={v.id === view ? 'tab active' : 'tab'} onClick={() => setView(v.id)}>
+                <button key={v.id} className={v.id === view ? 'tab active' : 'tab'}
+                  aria-current={v.id === view ? 'page' : undefined} onClick={() => setView(v.id)}>
                   <Icon size={16} /> {v.label}
                 </button>
               )

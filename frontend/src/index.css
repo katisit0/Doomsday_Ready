@@ -29,7 +29,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 #root { flex: 1; display: flex; flex-direction: column; }
 
 h1, h2, h3 { margin: 0 0 0.5rem; line-height: 1.25; }
-h2 { font-size: 1.3rem; font-weight: 600; }
+h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; }
 h3 { font-size: 1rem; font-weight: 600; }
 
 .icon-inline { vertical-align: -0.15em; }
@@ -73,6 +73,7 @@ input, select {
   font: inherit; padding: 0.5rem 0.65rem; border-radius: var(--radius);
   border: 1px solid var(--border); background: var(--bg); color: var(--text);
 }
+input:not([type='checkbox']), select { height: 2.45rem; }
 input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 input[type='checkbox'] { accent-color: var(--accent); width: 1rem; height: 1rem; padding: 0; }
 label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
@@ -105,6 +106,8 @@ h2 .muted { font-size: 0.9rem; margin-left: 0.35rem; }
 /* Movies table */
 .table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .table th, .table td { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.table .nowrap { white-space: nowrap; }
+.table td:nth-child(2) { min-width: 190px; }
 .table th { font-size: 0.78rem; font-weight: 600; color: var(--muted); background: var(--surface-2); }
 .table tbody tr:hover { background: var(--surface-2); }
 .table tbody tr:last-child td { border-bottom: none; }
@@ -191,8 +194,23 @@ details summary { cursor: pointer; font-size: 0.9rem; color: var(--accent-text);
 .footer-inner { padding-top: 1rem; padding-bottom: 1rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
 
 @media (max-width: 700px) {
+  .topbar-inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .tabs { width: 100%; justify-content: space-between; flex-wrap: nowrap; }
+  .tabs .tab { flex-direction: column; gap: 0.15rem; padding: 0.4rem 0.5rem; font-size: 0.78rem; }
+
+  /* Each movie becomes a small card: tick, title and edit on top, details below */
+  .table, .table tbody { display: block; }
   .table thead { display: none; }
-  .table tr { display: block; border-bottom: 1px solid var(--border); }
-  .table td { display: block; border: none; padding: 0.3rem 0.85rem; }
+  .table tr { display: grid; grid-template-columns: auto auto 1fr auto; column-gap: 0.75rem; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); }
+  .table tbody tr:last-child { border-bottom: none; }
+  .table td { border: none; padding: 0; }
+  .table td:nth-child(1) { grid-area: 1 / 1; }
+  .table td:nth-child(2) { grid-area: 1 / 2 / auto / 4; min-width: 0; }
+  .table td:nth-child(3) { grid-area: 2 / 2; }
+  .table td:nth-child(4) { grid-area: 2 / 3; }
+  .table .nowrap { color: var(--muted); font-size: 0.85rem; }
+  .table .prereqs { grid-area: 3 / 2 / auto / 5; font-size: 0.85rem; }
+  .table .prereqs::before { content: 'Watch first: '; color: var(--muted); }
+  .table td:nth-child(6) { grid-area: 1 / 4; }
   .plan .meta { display: none; }
 }

@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * The four example cinemas from the assessment's booking table.
+ * Four sample cinemas; Cinema D cannot seat every group size, which shows the "not possible" case.
  * Safe to run more than once: cinemas are matched by name and their sizes replaced.
  */
 class CinemaSeeder extends Seeder

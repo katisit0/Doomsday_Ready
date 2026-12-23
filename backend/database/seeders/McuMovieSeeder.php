@@ -6,7 +6,7 @@ namespace Database\Seeders;
  * Optional full data set: the MCU (films, Disney+ shows and specials) plus the Fox X-Men films and
  * Sony Spider-Man films, up to Avengers: Doomsday. Loaded with POST /api/movies/load-mcu (the
  * "Load full MCU data" button) or `php artisan db:seed --class=McuMovieSeeder`.
- * It replaces the links of the PDF sample movies with these richer ones.
+ * It replaces the links of the sample movies with these richer ones.
  *
  * - essential = on the official Disney+ "15 to watch before Avengers: Doomsday" list (Aug 2026).
  * - A show season is one entry (type "series") with its total runtime; series runtimes are approximate.
@@ -115,9 +115,9 @@ class McuMovieSeeder extends MovieGraphSeeder
             'Wonder Man'                               => [2026, 264, 'series', false, []],
             'Daredevil: Born Again (Season 2)'         => [2026, 400, 'series', false, ['Daredevil: Born Again (Season 1)']],
             'The Punisher: One Last Kill'              => [2026, 50,  'film', false, ['Daredevil: Born Again (Season 2)']],
-            'Spider-Man: Brand New Day'                => [2026, 150, 'film', false, ['Spider-Man: No Way Home']],
+            'Spider-Man: Brand New Day'                => [2026, 145, 'film', false, ['Spider-Man: No Way Home']],
             'VisionQuest'                              => [2026, 360, 'series', false, ['WandaVision']],
-            // Runtime not announced yet: 150 is a placeholder. Every leaf title is added below as well.
+            // Every title that nothing else depends on is listed here as well.
             'Avengers: Doomsday'                       => [2026, 150, 'film', true,  [
                 'Thunderbolts*',
                 'The Fantastic Four: First Steps',

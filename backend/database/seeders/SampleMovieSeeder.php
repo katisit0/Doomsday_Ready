@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 /**
- * The example data from the assessment PDF (default seed), so its expected results can be checked as is.
- * Runtimes are not given in the PDF; the real theatrical runtimes are used (Doomsday: placeholder).
+ * The small default data set: 8 films, one prerequisite chain with two branches.
+ * The tests check the expected rewatch orders against it. Runtimes are the theatrical ones.
  */
 class SampleMovieSeeder extends MovieGraphSeeder
 {
