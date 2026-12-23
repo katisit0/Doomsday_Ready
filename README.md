@@ -1,10 +1,40 @@
 # Doomsday Ready
 
-A small full-stack app for planning an MCU rewatch before *Avengers: Doomsday* and booking an
-opening-night watch party.
+[![CI](https://github.com/katisit0/Doomsday_Ready/actions/workflows/ci.yml/badge.svg)](https://github.com/katisit0/Doomsday_Ready/actions/workflows/ci.yml)
 
-- **Backend:** Laravel 12 (PHP 8.2), SQLite, JSON API under `/api`
-- **Frontend:** React 19 + Vite 6 (plain JavaScript), icons from `lucide-react`
+A full-stack app that works out what to watch before *Avengers: Doomsday*, in the right order, and how
+to book cinema seats for the whole group.
+
+![Prerequisite graph with one film's chain highlighted](docs/graph.png)
+
+**What it does**
+
+- **Rewatch plan:** pick any title and get everything to watch first, in a valid order, with progress
+  and hours left. Works on 8 sample films or the full set of 83 films and show seasons.
+- **No impossible orders:** a change that would make a movie depend on itself, directly or through other
+  movies, is rejected.
+- **Graph view:** the whole prerequisite graph, drawn as SVG with a custom layout. Click a title to
+  light up its chain.
+- **Group booking:** cinemas sell seats in fixed bundles. The app finds the fewest bundles that add up to
+  exactly the group size, or says it cannot be done.
+
+**Built with:** Laravel 12 (PHP 8.2), SQLite, React 19, Vite 6, Docker Compose, GitHub Actions.
+
+**Worth a look in the code**
+
+- [`MovieController.php`](backend/app/Http/Controllers/MovieController.php): cycle check and rewatch order
+  (depth-first search on a dependency graph), with a lock so two requests cannot create a loop together
+- [`CinemaController.php`](backend/app/Http/Controllers/CinemaController.php): fewest bundles by dynamic
+  programming
+- [`GraphView.jsx`](frontend/src/views/GraphView.jsx): layered graph layout without a chart library
+- [`tests/Feature`](backend/tests/Feature): API tests for the algorithms, validation and error cases
+
+| Rewatch plan | Group booking |
+|---|---|
+| ![Rewatch plan with progress bar](docs/rewatch.png) | ![Booking quote](docs/booking.png) |
+
+It started as a take-home assessment for a full-stack internship; the full MCU data, the essentials
+filter and the graph view go beyond the brief.
 
 ## How it fits together
 
@@ -51,7 +81,7 @@ php artisan migrate --seed
 php artisan serve             # http://127.0.0.1:8000
 ```
 
-`--seed` loads the PDF's 8 sample movies and 4 sample cinemas (A: 1, 3, 4 · B: 2, 5 · C: 6, 9, 20 · D: 4, 6).
+`--seed` loads 8 sample movies and 4 sample cinemas (A: 1, 3, 4 · B: 2, 5 · C: 6, 9, 20 · D: 4, 6).
 To start over: `php artisan migrate:fresh --seed`.
 
 **Frontend** (second terminal):
@@ -62,8 +92,9 @@ npm install
 npm run dev                   # http://127.0.0.1:5173
 ```
 
-**Tests:** `cd backend && php artisan test`. They cover all 8 expected results from the assessment
-(4 rewatch, 4 booking) plus validation, 404/405/409 and the seeders.
+**Tests:** `cd backend && php artisan test`. They cover the rewatch orders, the booking
+quotes, validation, the 404/405/409 errors and the seeders. GitHub Actions runs them on every push,
+together with the frontend lint and build and a Docker Compose start-up check.
 
 ## Data model
 
@@ -105,7 +136,7 @@ erDiagram
 - All tables also have `created_at` / `updated_at`. Laravel's default tables are left in place:
   `cache` / `cache_locks` hold the lock used by the cycle check; `users`, `sessions` and `jobs` are unused.
 
-### Sample data (from the assessment)
+### Sample data
 
 ```mermaid
 flowchart LR
@@ -183,8 +214,7 @@ Where the assessment left a choice open, I picked the following:
 - "Not possible" is a normal answer (`200` with `"possible": false`), not an error.
 - When two answers use the same number of bundles, larger bundles are preferred. Bundles are listed
   largest first.
-- The assessment gives no runtimes, so the sample data uses the real ones. *Avengers: Doomsday* is not
-  out yet, so its runtime (150 min) is a placeholder.
+- The assessment gives no runtimes, so the sample data uses the theatrical ones.
 - There are no users or logins; the assessment does not ask for them, so everyone shares one list.
 
 ### Extras beyond the assessment
@@ -215,7 +245,7 @@ I used **Claude (Claude Code)** as a helper throughout the project.
 - Project setup, schema fixes, models, the remaining endpoints, validation and the shared error format.
 - Seeders, research for the full MCU data set, and the automated tests.
 - Parts of the React frontend.
-- The Docker Compose setup.
-- This README.
+- The Docker Compose setup and the GitHub Actions workflow.
+- Small layout fixes after the first version, and this README.
 
 No library was used to solve the cycle check, the rewatch order or the booking quote.
